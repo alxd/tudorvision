@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tudor Popescu - Business Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #2c2c2c;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        header {
+            margin-bottom: 80px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 40px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header-text h1 {
+            font-size: 2.5em;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            font-style: italic;
+        }
+
+        nav {
+            margin-top: 30px;
+        }
+
+        nav a {
+            color: #2c2c2c;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #0066cc;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .services {
+            margin-top: 40px;
+        }
+
+        .service-item {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item h3 {
+            font-size: 1.3em;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .service-item p {
+            color: #555;
+            font-size: 1em;
+        }
+
+        .highlight-box {
+            background-color: #f8f8f8;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 3px solid #2c2c2c;
+        }
+
+        .experience-grid {
+            display: grid;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .experience-item {
+            padding-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-item h4 {
+            font-size: 1.1em;
+            font-weight: 400;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .experience-meta {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            margin: 30px 0;
+            font-size: 0.9em;
+        }
+
+        .cta {
+            background-color: #f8f8f8;
+            padding: 50px;
+            margin-top: 60px;
+            border-left: 3px solid #2c2c2c;
+        }
+
+        .cta h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 35px;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .cta-button:hover {
+            background-color: #0066cc;
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            color: #2c2c2c;
+            border: 2px solid #2c2c2c;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: #2c2c2c;
+            color: #ffffff;
+        }
+
+        footer {
+            margin-top: 100px;
+            padding-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        .contact-info a {
+            color: #2c2c2c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: #0066cc;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            nav a {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .cta {
+                padding: 30px 25px;
+            }
+
+            .cta-button {
+                display: block;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                
+
+                <div class="header-text">
+                    <h1>Tudor Popescu</h1>
+                    <p class="subtitle">Business Consulting & Strategic Expansion</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#workshops">Workshops</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+<img src="img/profile2.jpg" alt="Speaking Engagement" style="width: 100%; height: auto; margin: 30px 0;">
+		
+        <section id="about">
+		
+            <h2>About</h2>
+            <p>I specialize in helping organizations navigate their most critical growth challenges—from national expansion and operational architecture to people operations and strategic partnerships. My work sits at the intersection of business development, organizational design, and human capital strategy.</p>
+            <p>With a unique background spanning international business expansion, entrepreneurship education, and diplomatic protocol, I bring a multidisciplinary perspective to complex organizational problems. Whether you're a startup preparing to scale, an established company entering new markets, or a leadership team refining your operational infrastructure, I provide the frameworks and execution support needed to succeed.</p>
+            
+            <div class="highlight-box">
+                <p><strong>My approach is grounded in practical experience:</strong> I've led national expansion projects, built partnership ecosystems, designed people operations systems, and coordinated international business development across multiple markets. I understand what it takes to translate strategy into operational reality.</p>
+            </div>
+
+
+                <img src="img/path.jpg" style="width: 700px;">
+
+        </section>
+
+        <section id="services">
+            <h2>Consulting Services</h2>
+            <div class="services">
+                <div class="service-item">
+                    <h3>National & International Expansion</h3>
+                    <p>Navigate the complexities of geographic expansion with comprehensive support in market entry strategy, operational infrastructure design, and local market adaptation. Drawing on experience leading expansion projects across Romania and international markets, I help you build the architecture needed for sustainable growth in new territories.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>People Operations & Organizational Design</h3>
+                    <p>Build high-performing organizations through strategic people operations consulting. From performance management systems and organizational structure to talent development frameworks and team alignment, I help you create the human capital infrastructure that drives business results.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Business Development & Strategic Partnerships</h3>
+                    <p>Develop and execute partnership strategies that accelerate growth. Whether you're seeking fundraising support, strategic alliances, or ecosystem development, I bring proven experience in building and managing partnerships that create mutual value and open new opportunities.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Operational Process Architecture</h3>
+                    <p>Design and implement the operational processes that enable scale. From international operations frameworks to cross-functional coordination systems, I help you build the infrastructure that allows your organization to grow without breaking.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Entrepreneurship & Innovation Ecosystems</h3>
+                    <p>Leverage my extensive experience in entrepreneurship education and technology innovation to build programs, clubs, or initiatives that foster entrepreneurial thinking within your organization or community. Ideal for educational institutions, corporations seeking innovation culture, or ecosystem builders.</p>
+                </div>
+            </div>
+
+
+                <img src="img/plan.jpg" style="width: 700px;">
+
+        </section>
+
+        <section id="workshops">
+            <h2>Workshops & Training Programs</h2>
+            <p>I design and facilitate transformative workshop series that combine rigorous frameworks with practical application. These programs are tailored to your organization's specific context and challenges, ensuring immediate applicability and lasting impact.</p>
+            
+            <div class="services">
+                <div class="service-item">
+                    <h3>Scaling Mindset Workshops</h3>
+                    <p>Multi-session programs that prepare leadership teams and organizations for the challenges of rapid growth. Inspired by methodologies like the Arbinger Institute's approach to organizational mindset, these workshops address the mental models, communication patterns, and collaborative frameworks essential for scaling successfully.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Performance Management Excellence</h3>
+                    <p>Intensive training for managers and HR professionals on designing and executing performance review systems that actually drive improvement. Learn to conduct meaningful evaluations, deliver developmental feedback, and create accountability cultures that motivate rather than demotivate.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Expansion Readiness Bootcamp</h3>
+                    <p>A comprehensive workshop series for organizations preparing for geographic expansion. Covers market assessment, operational readiness, team preparation, partnership development, and risk mitigation—all grounded in real-world expansion experience.</p>
+                </div>
+
+                <div class="service-item">
+                    <h3>Strategic Partnership Development</h3>
+                    <p>Learn to identify, approach, negotiate, and manage strategic partnerships that create competitive advantage. This workshop series covers the full partnership lifecycle, from opportunity assessment to value measurement.</p>
+                </div>
+            </div>
+
+
+                <img src="img/workshop.jpg" alt="Workshop" style="width: 700px;">
+            
+        </section>
+
+        <section id="experience">
+            <h2>Selected Experience</h2>
+            <p>My consulting practice is informed by hands-on experience leading complex organizational initiatives across multiple sectors:</p>
+            
+            <div class="experience-grid">
+                <div class="experience-item">
+                    <h4>Business Development Consultant - People Operations & National Expansion</h4>
+                    <p class="experience-meta">Consiglieri | Aug 2023 - Apr 2025</p>
+                    <p>Led strategic consulting engagements focused on people operations design and national expansion strategies for growing organizations across Romania.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>Partnerships & Fundraising Manager</h4>
+                    <p class="experience-meta">The Entrepreneurship Academy | Sep 2022 - Aug 2024</p>
+                    <p>Built and managed strategic partnership ecosystem, developed fundraising strategies, and created collaborative frameworks that expanded the organization's reach and impact in the entrepreneurship education space.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>National Expansion Project Leader & Co-founder</h4>
+                    <p class="experience-meta">EDISON - Entrepreneurship and Technology Clubs | Jan 2020 - Sep 2022</p>
+                    <p>Co-founded and led the national expansion of an innovative entrepreneurship and technology education project for high school students. Designed operational architecture, coordinated multi-city rollout, and built the organizational infrastructure to scale from concept to national presence. Mission: help young people connect with the future by understanding it, experimenting with it, and building it.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>International Expansion Manager</h4>
+                    <p class="experience-meta">Teilor (Luxury Jewelry) | Sep 2018 - Jan 2020</p>
+                    <p>Architected and executed international expansion strategy for a luxury jewelry brand. Developed internationalization processes, managed intellectual property protection, and coordinated cross-functional teams for luxury retail store construction across multiple markets.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>PhD Lecturer - Ethics & Academic Integrity</h4>
+                    <p class="experience-meta">University of Pitesti | Jan 2019 - Sep 2021</p>
+                    <p>Delivered graduate-level lectures on ethics and academic integrity for engineering master's programs, bridging theoretical frameworks with practical application.</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>Protocol and Administration Officer</h4>
+                    <p class="experience-meta">Ministry of Foreign Affairs of Romania | May 2018 - Sep 2018</p>
+                    <p>Managed protocol and administrative processes for Romania's diplomatic service at a European Union embassy, gaining insight into international coordination and governmental operations.</p>
+                </div>
+            </div>
+
+            
+                <img src="img/diplomacy.jpg" alt="Diplomacy" style="width: 700px;">
+            
+        </section>
+
+        <div class="cta">
+            <h2>Let's Work Together</h2>
+            <p>Whether you're preparing for expansion, refining your organizational infrastructure, or building strategic partnerships, I'd welcome the opportunity to explore how we might collaborate. I work with organizations of all sizes—from ambitious startups to established companies navigating transformation.</p>
+            <a href="mailto:tudorel.popescu@gmail.com" class="cta-button">EMAIL ME</a>
+            <a href="https://www.linkedin.com/in/tudor-popescu-08ab606/" target="_blank" class="cta-button secondary">VIEW LINKEDIN</a>
+        </div>
+
+        <footer id="contact">
+            <p>© 2025 Tudor Popescu. All rights reserved.</p>
+            <div class="contact-info">
+                <p>Email: <a href="mailto:tudorel.popescu@gmail.com">tudorel.popescu@gmail.com</a></p>
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/tudor-popescu-08ab606/" target="_blank">linkedin.com/in/tudor-popescu-08ab606</a></p>
+                <p>Location: Bucharest, Romania</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
